@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اضربني بيبي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <div class="container">
+            <h1>اضربني بيبي 👶</h1>
+            <p>ادخل اسمك لبدء اللعب</p>
+            <input type="text" id="name-input" placeholder="اكتب اسمك هنا...">
+            <button id="next-btn">التالي</button>
+        </div>
+    </div>
+
+    <div id="character-screen" class="screen">
+        <div class="container">
+            <h2>اختر شخصيتك!</h2>
+            <div class="character-selection">
+                <img src="1.jpg" alt="شخصية 1" class="character-option" data-char="1">
+                <img src="2.jpg" alt="شخصية 2" class="character-option" data-char="2">
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <div class="hittable-area">
+                <div class="player-stats">
+                    <span id="player-name-display"></span>: <span id="player-hits-display">0</span>
+                </div>
+                <img id="chosen-character-img" src="" alt="شخصيتك المختارة">
+                <button id="hit-btn">اضربني!</button>
+            </div>
+
+            <div class="leaderboard">
+                <h2>🏆 قائمة المتصدرين 🏆</h2>
+                <ul id="leaderboard-list">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-database-compat.js"></script>
+    <script defer src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* إعدادات عامة */
+:root {
+    --primary-color: #ff4757;
+    --secondary-color: #e03946;
+    --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--background-gradient);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* الشاشات (للانتقال بين الواجهات) */
+.screen {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+.screen.active {
+    display: flex;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* الأزرار والمدخلات */
+input[type="text"] {
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    width: 100%;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+    transition: transform 0.2s, background-color 0.2s;
+    width: 100%;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: var(--secondary-color);
+}
+
+/* شاشة اختيار الشخصية */
+.character-selection {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.character-option {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 4px solid white;
+    border-radius: 50%; /* شكل دائري */
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.character-option:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+.character-option.selected {
+    border-color: #f1c40f; /* لون ذهبي للإطار عند الاختيار */
+    transform: scale(1.1);
+}
+
+/* شاشة اللعبة */
+.game-container {
+    width: 100%;
+}
+
+.hittable-area {
+    margin-bottom: 2rem;
+}
+
+#chosen-character-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.player-stats {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* أنيميشن الاهتزاز */
+body.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+/* قائمة المتصدرين */
+.leaderboard {
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#leaderboard-list {
+    list-style: none;
+}
+
+#leaderboard-list li {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+#leaderboard-list li:first-child {
+    background-color: #f1c40f;
+    color: #333;
+}
